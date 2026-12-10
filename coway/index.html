@@ -258,6 +258,32 @@
   }
 
   /* ── 계산 예시 ── */
+  /* 24개월 월 1만원 (비렉스) */
+  .sale24{background:linear-gradient(135deg,#0B67C2,#0E4E93);border-radius:20px;padding:26px 22px;color:#fff;box-shadow:0 18px 40px rgba(11,103,194,.22)}
+  .sale24 .k{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.12em;color:#BFE0FF;border:1px solid rgba(191,224,255,.45);border-radius:999px;padding:5px 11px}
+  .sale24 h2{margin:12px 0 0;font-size:26px;font-weight:900;letter-spacing:-0.04em;line-height:1.3}
+  .sale24 h2 b{color:#FFD666}
+  .sale24 p{margin:10px 0 0;font-size:13.5px;color:#D6E9FB;line-height:1.7}
+  .sale24 .tbl{margin-top:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;overflow:hidden}
+  .sale24 .tr{display:grid;grid-template-columns:1.25fr 1.5fr .8fr .9fr;gap:8px;padding:11px 14px;font-size:12.5px;border-top:1px solid rgba(255,255,255,.12)}
+  .sale24 .tr:first-child{border-top:0;background:rgba(255,255,255,.1);font-size:11.5px;font-weight:900;color:#BFE0FF;letter-spacing:.02em}
+  .sale24 .tr strong{font-size:13px}
+  .sale24 .tr .m{color:#BFD8F2;font-size:11.5px;line-height:1.5}
+  .sale24 .tr .n{font-weight:900;color:#FFD666;white-space:nowrap}
+  .sale24 .tr .o{color:#BFD8F2;white-space:nowrap}
+  @media (max-width:620px){
+    .sale24{padding:20px 16px}
+    .sale24 h2{font-size:21px}
+    .sale24 .tr{grid-template-columns:1.3fr 1fr;font-size:12px}
+    .sale24 .tr .m{grid-column:1 / -1}
+    .sale24 .tr:first-child .m{display:none}
+  }
+  .sale24 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .sale24 .cta a{flex:1 1 160px;text-align:center;border-radius:12px;padding:13px 16px;font-size:14px;font-weight:900;text-decoration:none}
+  .sale24 .cta .w{background:#fff;color:#0B67C2}
+  .sale24 .cta .g{border:1.5px solid rgba(255,255,255,.5);color:#fff}
+  .sale24 .fine{margin-top:12px;font-size:11.5px;color:#AECBE6;line-height:1.65}
+
   .calc{
     margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
     padding:20px;box-shadow:var(--shadow-sm);
@@ -683,6 +709,31 @@
         </div>
       </div>
       <p class="note" style="margin:14px 0 0">→ 1~12개월은 <b style="color:var(--ink)">월 8,710원</b>(1년 총 104,520원), <b style="color:var(--ink)">13개월부터는 10% 할인가 월 28,710원</b>이 청구됩니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 비렉스 24개월 월 1만원 ══════════ -->
+<section class="sec" id="berex24">
+  <div class="wrap">
+    <div class="sale24 reveal">
+      <span class="k">LIMITED FAMILY SALE · 12월 29일까지</span>
+      <h2>비렉스 <b>24개월간 월 1만 원</b> 청구<br>선착순 한정, 지금이 가장 낮은 금액입니다</h2>
+      <p>코웨이 공식 <b>2026 연말 감사제</b>의 ‘한정 패밀리 세일’입니다. 약정기간·관리유형과 상관없이 1~24개월 렌탈료가 <b>월 10,000원</b>만 청구되고, 25개월부터는 선택하신 약정기간·관리유형의 렌탈료가 청구됩니다. 재고 소진 시 조기 종료됩니다.</p>
+      <div class="tbl">
+        <div class="tr"><span>제품</span><span class="m">대상 모델</span><span class="o">정상 렌탈료</span><span class="n">1~24개월</span></div>
+        <div class="tr"><strong>트리플체어 안마의자</strong><span class="m">MC-R01_RD / MC-R01_BK</span><span class="o">월 74,900원</span><span class="n">월 10,000원</span></div>
+        <div class="tr"><strong>프라임 매트리스</strong><span class="m">CMQ-S03H · CMK-S03H/M · CMLK-S03H/M</span><span class="o">월 25,900원</span><span class="n">월 10,000원</span></div>
+        <div class="tr"><strong>프라임 플러스 2 매트리스</strong><span class="m">CMSS-S05 · CMK-S05</span><span class="o">월 27,900원</span><span class="n">월 10,000원</span></div>
+        <div class="tr"><strong>마이 프레임</strong><span class="m">CFK-FP01/02 · CFQ-FP02 · CFSS-FP01</span><span class="o">월 24,900원</span><span class="n">월 10,000원</span></div>
+        <div class="tr"><strong>원목 프레임</strong><span class="m">CFK-TM09N · CFSS-TM09N/W</span><span class="o">월 22,900원</span><span class="n">월 10,000원</span></div>
+        <div class="tr"><strong>모던 어반 프레임</strong><span class="m">CFK-L01</span><span class="o">월 28,900원</span><span class="n">월 10,000원</span></div>
+      </div>
+      <p class="fine">※ 25개월부터는 선택한 약정·관리유형의 렌탈료가 청구됩니다(예: 트리플체어 5년 약정·12개월 점검 월 68,900원, 프라임 플러스2 7년 약정·베이직케어 월 22,900원). 마이·원목·모던 어반 프레임 사이드형(CFK-FP01S·FP02S, CFQ-FP01S·FP02S, CFSS-FP01S·FP02S)도 같은 혜택입니다. 코어셋·마사지셋 등 식약처 인증 의료기기는 공식 대상 목록에 없습니다. 실제 청구액은 상담 시 확정됩니다.</p>
+      <div class="cta">
+        <a class="w" href="#contact">내 조건으로 계산받기</a>
+        <a class="g" href="https://open.kakao.com/o/sJK0HSYi" target="_blank" rel="noopener noreferrer">카톡 문의</a>
+      </div>
     </div>
   </div>
 </section>
