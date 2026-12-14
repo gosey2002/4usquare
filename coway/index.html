@@ -1801,6 +1801,10 @@
     var initial = catFromURL();
     apply(initial, { silent: true });
 
+    /* 해시로 들어와도 선택된 탭이 모바일 가로 스크롤 안에서 보이게 */
+    var onTab = tabsBar.querySelector('.cat-tab.is-on');
+    if (onTab) centerTab(onTab);
+
     /* 해시로 들어오면 제품 섹션까지 이동 */
     if (initial !== 'all' && (location.hash || '').toLowerCase().indexOf(HASH_PREFIX) === 0) {
       window.setTimeout(function () {
