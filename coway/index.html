@@ -1727,14 +1727,22 @@
     }
 
     function catFromURL() {
-      var q = (location.search.match(/[?&]cat=([a-z]+)/i) || [])[1];
-      if (q && CATS.indexOf(q.toLowerCase()) > -1) return q.toLowerCase();
       var h = (location.hash || '').toLowerCase();
       if (h.indexOf(HASH_PREFIX) === 0) {
         var c = h.slice(HASH_PREFIX.length);
         if (CATS.indexOf(c) > -1) return c;
       }
+      var q = (location.search.match(/[?&]cat=([a-z]+)/i) || [])[1];
+      if (q && CATS.indexOf(q.toLowerCase()) > -1) return q.toLowerCase();
       return 'all';
+    }
+
+    /* 주소를 쓸 때는 cat 쿼리를 걸러내 해시 하나만 기준이 되게 한다 */
+    function cleanSearch() {
+      var s = (location.search || '').replace(/^\?/, '');
+      if (!s) return '';
+      var parts = s.split('&').filter(function (p) { return p && !/^cat=/i.test(p); });
+      return parts.length ? '?' + parts.join('&') : '';
     }
 
     function apply(cat, opts) {
@@ -1764,7 +1772,7 @@
 
       /* 공유·새로고침용 주소 (해시) */
       if (!opts.silent && window.history && history.replaceState) {
-        var url = location.pathname + location.search + (cat === 'all' ? '' : HASH_PREFIX + cat);
+        var url = location.pathname + cleanSearch() + (cat === 'all' ? '' : HASH_PREFIX + cat);
         history.replaceState(null, '', url);
       }
     }
