@@ -325,6 +325,52 @@
   @media (min-width:960px){ .prod-grid--3{grid-template-columns:repeat(3,1fr)} }
   .group-note{margin:-6px 0 14px;font-size:12px;color:var(--muted);font-weight:600;line-height:1.5}
   .group-note b{color:var(--ink-2);font-weight:800}
+
+  /* ── 제품 카테고리 탭 ── */
+  .cat-tabs{
+    position:sticky;top:60px;z-index:30;
+    margin:0 0 20px;padding:9px 0 11px;
+    background:var(--bg-soft);
+    border-bottom:1px solid var(--line);
+  }
+  .cat-tabs__scroll{
+    display:flex;align-items:center;gap:8px;
+    overflow-x:auto;overflow-y:hidden;
+    padding:2px 2px 4px;margin:0 -2px;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .cat-tabs__scroll::-webkit-scrollbar{display:none;height:0}
+  @media (min-width:820px){
+    .cat-tabs__scroll{flex-wrap:wrap;overflow:visible;gap:9px;padding-bottom:2px}
+  }
+  .cat-tab{
+    flex:none;display:inline-flex;align-items:center;gap:6px;
+    padding:8px 13px;border-radius:999px;
+    border:1.5px solid var(--line);background:#fff;color:var(--ink-2);
+    font-size:13px;font-weight:800;letter-spacing:-0.02em;line-height:1.25;
+    white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:background .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease;
+  }
+  .cat-tab:hover{border-color:var(--sky-100);color:var(--blue)}
+  .cat-tab .n{
+    display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;
+    border-radius:999px;background:var(--sky-50);color:var(--blue);
+    font-size:11px;font-weight:900;line-height:1;letter-spacing:0;
+  }
+  .cat-tab.is-on{
+    background:var(--blue);border-color:var(--blue);color:#fff;
+    box-shadow:0 8px 18px rgba(11,103,194,.24);
+  }
+  .cat-tab.is-on .n{background:rgba(255,255,255,.22);color:#fff}
+  .cat-tab:focus-visible{outline:3px solid rgba(26,167,236,.45);outline-offset:2px}
+  .group[hidden]{display:none !important}
+  @keyframes catFadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .group.is-cat-in{animation:catFadeIn .32s ease both}
+  @media (prefers-reduced-motion:reduce){
+    .group.is-cat-in{animation:none}
+    .cat-tab{transition:none}
+  }
   .p-card{
     background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;
     box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
@@ -748,8 +794,21 @@
       <p>코웨이·코닥 렌탈 인기 모델을 <strong>정상가와 12월 청구액</strong>으로 비교해 보세요. 카드마다 프로모션 기간이 끝난 뒤 청구액까지 함께 표기했습니다.</p>
     </div>
 
+    <!-- 카테고리 탭 -->
+    <nav class="cat-tabs" id="catTabs" aria-label="제품 카테고리 필터">
+      <div class="cat-tabs__scroll" role="group" aria-label="제품 카테고리">
+        <button type="button" class="cat-tab is-on" data-cat="all" aria-pressed="true" aria-controls="products">전체 <span class="n">14</span></button>
+        <button type="button" class="cat-tab" data-cat="water" aria-pressed="false" aria-controls="products">정수기 <span class="n">2</span></button>
+        <button type="button" class="cat-tab" data-cat="bidet" aria-pressed="false" aria-controls="products">비데 <span class="n">3</span></button>
+        <button type="button" class="cat-tab" data-cat="air" aria-pressed="false" aria-controls="products">공기청정기 <span class="n">2</span></button>
+        <button type="button" class="cat-tab" data-cat="virex" aria-pressed="false" aria-controls="products">비렉스 매트리스·안마의자 <span class="n">3</span></button>
+        <button type="button" class="cat-tab" data-cat="frame" aria-pressed="false" aria-controls="products">프레임 <span class="n">3</span></button>
+        <button type="button" class="cat-tab" data-cat="care" aria-pressed="false" aria-controls="products">헬스케어·보행보조 <span class="n">1</span></button>
+      </div>
+    </nav>
+
     <!-- 정수기 -->
-    <div class="group">
+    <div class="group" data-cat="water">
       <div class="group-head reveal">
         <span class="ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7s6.4 6.4 6.4 11a6.4 6.4 0 1 1-12.8 0c0-4.6 6.4-11 6.4-11z"/></svg>
@@ -840,7 +899,7 @@
     </div>
 
     <!-- 비데 -->
-    <div class="group">
+    <div class="group" data-cat="bidet">
       <div class="group-head reveal">
         <span class="ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M7 11V6a2.5 2.5 0 0 1 5 0"/><path d="M17 5.5h.01"/></svg>
@@ -971,7 +1030,7 @@
     </div>
 
     <!-- 공기청정기 -->
-    <div class="group">
+    <div class="group" data-cat="air">
       <div class="group-head reveal">
         <span class="ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h8a2.5 2.5 0 1 1-2.5 2.5"/></svg>
@@ -1058,7 +1117,7 @@
     </div>
 
     <!-- 비렉스 매트리스·안마의자 -->
-    <div class="group">
+    <div class="group" data-cat="virex">
       <div class="group-head reveal">
         <span class="ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5"/><path d="M3 18h18"/><path d="M7 10V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/></svg>
@@ -1189,7 +1248,7 @@
     </div>
 
     <!-- 프레임 -->
-    <div class="group">
+    <div class="group" data-cat="frame">
       <div class="group-head reveal">
         <span class="ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5"/><path d="M3 18h18"/><path d="M7 10V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/></svg>
@@ -1320,7 +1379,7 @@
     </div>
 
     <!-- 헬스케어 · 보행보조 -->
-    <div class="group">
+    <div class="group" data-cat="care">
       <div class="group-head reveal">
         <span class="ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M11 7.5 9 12l2 2-1.5 6"/><path d="M13 7.5 16 11l3 1"/><path d="M11 14l4 6"/><path d="M4 20l2-4"/></svg>
@@ -1625,6 +1684,130 @@
   } else {
     reveals.forEach(function (el) { el.classList.add('is-in'); });
   }
+
+  /* ── 제품 카테고리 필터 ── */
+  (function () {
+    var tabsBar = document.getElementById('catTabs');
+    var section = document.getElementById('products');
+    if (!tabsBar || !section) return;
+
+    var CATS = ['all', 'water', 'bidet', 'air', 'virex', 'frame', 'care'];
+    var HASH_PREFIX = '#cat-';
+    var strip = tabsBar.querySelector('.cat-tabs__scroll');
+    var tabs = Array.prototype.slice.call(tabsBar.querySelectorAll('.cat-tab'));
+    var groups = Array.prototype.slice.call(section.querySelectorAll('.group[data-cat]'));
+
+    function cardsIn(cat) {
+      var list = cat === 'all'
+        ? section.querySelectorAll('.p-card')
+        : section.querySelectorAll('.group[data-cat="' + cat + '"] .p-card');
+      return list.length;
+    }
+
+    /* 배지 숫자는 실제 카드 수로 맞춘다 */
+    tabs.forEach(function (tab) {
+      var badge = tab.querySelector('.n');
+      if (badge) badge.textContent = String(cardsIn(tab.getAttribute('data-cat')));
+    });
+
+    /* 필터로 새로 열린 그룹은 스크롤 전이어도 바로 보이게 한다 */
+    function revealNow(root) {
+      Array.prototype.forEach.call(root.querySelectorAll('.reveal'), function (el) {
+        el.classList.add('is-in');
+      });
+    }
+
+    /* 모바일 가로 스크롤 안에서 선택한 탭이 가운데 오도록 (페이지는 움직이지 않음) */
+    function centerTab(tab) {
+      if (!strip || strip.scrollWidth <= strip.clientWidth + 2) return;
+      var r = tab.getBoundingClientRect();
+      var s = strip.getBoundingClientRect();
+      var delta = (r.left - s.left) - (s.width - r.width) / 2;
+      if (Math.abs(delta) > 4) strip.scrollLeft += delta;
+    }
+
+    function catFromURL() {
+      var q = (location.search.match(/[?&]cat=([a-z]+)/i) || [])[1];
+      if (q && CATS.indexOf(q.toLowerCase()) > -1) return q.toLowerCase();
+      var h = (location.hash || '').toLowerCase();
+      if (h.indexOf(HASH_PREFIX) === 0) {
+        var c = h.slice(HASH_PREFIX.length);
+        if (CATS.indexOf(c) > -1) return c;
+      }
+      return 'all';
+    }
+
+    function apply(cat, opts) {
+      opts = opts || {};
+      if (CATS.indexOf(cat) < 0) cat = 'all';
+
+      tabs.forEach(function (tab) {
+        var on = tab.getAttribute('data-cat') === cat;
+        tab.classList.toggle('is-on', on);
+        tab.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+
+      groups.forEach(function (g) {
+        var show = cat === 'all' || g.getAttribute('data-cat') === cat;
+        g.classList.remove('is-cat-in');
+        if (!show) {
+          g.hidden = true;
+          return;
+        }
+        g.hidden = false;
+        revealNow(g);
+        void g.offsetWidth;
+        g.classList.add('is-cat-in');
+      });
+
+      if (cat === 'all') revealNow(section);
+
+      /* 공유·새로고침용 주소 (해시) */
+      if (!opts.silent && window.history && history.replaceState) {
+        var url = location.pathname + location.search + (cat === 'all' ? '' : HASH_PREFIX + cat);
+        history.replaceState(null, '', url);
+      }
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var cat = tab.getAttribute('data-cat');
+        apply(cat);
+        centerTab(tab);
+      });
+    });
+
+    tabsBar.addEventListener('keydown', function (e) {
+      var i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      var next = -1;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      if (next < 0) return;
+      e.preventDefault();
+      tabs[next].focus();
+      apply(tabs[next].getAttribute('data-cat'));
+      centerTab(tabs[next]);
+    });
+
+    window.addEventListener('hashchange', function () {
+      var h = (location.hash || '').toLowerCase();
+      if (h.indexOf(HASH_PREFIX) === 0) apply(catFromURL(), { silent: true });
+      else if (h === '#products') apply('all', { silent: true });
+    });
+
+    var initial = catFromURL();
+    apply(initial, { silent: true });
+
+    /* 해시로 들어오면 제품 섹션까지 이동 */
+    if (initial !== 'all' && (location.hash || '').toLowerCase().indexOf(HASH_PREFIX) === 0) {
+      window.setTimeout(function () {
+        try { section.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { section.scrollIntoView(); }
+      }, 80);
+    }
+  })();
 
   /* ── 연도 ── */
   var yearEl = document.getElementById('year');
