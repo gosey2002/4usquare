@@ -1720,24 +1720,47 @@
         submitBtn.textContent = '접수 중...';
       }
 
+      /* AJAX 응답이 지연될 때 '접수 중...'에서 멈추지 않도록 5초 타임아웃 후 일반 폼 POST로 전환 */
+      var FORM_TIMEOUT_MS = 5000;
+      var settled = false;
+      function goStandardForm() {
+        if (settled) return;
+        settled = true;
+        try { submitViaStandardForm(); } catch (err) { fail(); }
+      }
+      var abortCtrl = null;
+      try { if (typeof AbortController !== 'undefined') abortCtrl = new AbortController(); } catch (e) { abortCtrl = null; }
+      var timeoutId = setTimeout(function () {
+        if (abortCtrl) { try { abortCtrl.abort(); } catch (e) {} }
+        goStandardForm();
+      }, FORM_TIMEOUT_MS);
+
       try {
         fetch(FORM_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: abortCtrl ? abortCtrl.signal : undefined
         }).then(function (res) {
+          if (settled) return null;
+          clearTimeout(timeoutId);
           if (!res.ok) throw new Error('HTTP ' + res.status);
           return res.json().catch(function () { return {}; });
         }).then(function (data) {
+          if (settled) return;
           var ok = data && (data.success === 'true' || data.success === true);
           if (!ok) throw new Error('submission failed');
+          settled = true;
           if (submitBtn) submitBtn.textContent = '접수 완료';
           showDone();
         }).catch(function () {
-          try { submitViaStandardForm(); } catch (err) { fail(); }
+          if (settled) return;
+          clearTimeout(timeoutId);
+          goStandardForm();
         });
       } catch (err) {
-        try { submitViaStandardForm(); } catch (err2) { fail(); }
+        clearTimeout(timeoutId);
+        goStandardForm();
       }
     });
   }
